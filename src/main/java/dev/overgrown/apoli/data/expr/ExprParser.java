@@ -825,6 +825,15 @@ public final class ExprParser {
             if (args.size() != 2) throw new ExprParseException("rNor expects 2 arguments", at);
             return new ExprNodes.RNor(args.get(0), args.get(1));
         });
+        fn2((a, b) -> (int) a & (int) b, "bwand", "band");
+        fn2((a, b) -> (int) a | (int) b, "bwor", "bor");
+        fn1(a -> ~(int) a, "bwnot", "bnot");
+        fn2((a, b) -> (int) a ^ (int) b, "bwxor", "bxor", "xor");
+        fn2((a, b) -> (int) a >>> (int) b, "rsh", "lrsh", "bwrsh", "brsh");
+        fn2((a, b) -> (int) a << (int) b, "lsh", "bwlsh", "blsh");
+        fn2((a, b) -> Integer.rotateRight((int) a, (int) b), "ror", "bwror", "bror");
+        fn2((a, b) -> Integer.rotateLeft((int) a, (int) b), "rol", "bwrol", "brol");
+
         ExprVars.load();
     }
 
